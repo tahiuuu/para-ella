@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para vos ❤️</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(180deg, #ff9a9e 0%, #fad0c4 50%, #ffd1ff 100%);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image: radial-gradient(rgba(255,255,255,0.15) 1px, transparent 1px);
+            background-size: 25px 25px;
+            opacity: 0.4;
+            pointer-events: none;
+        }
+
+        .pantalla {
+            min-height: 100vh;
+            padding: 40px 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .oculto {
+            opacity: 0;
+            pointer-events: none;
+            position: absolute;
+            transform: translateX(100%);
+        }
+
+        h1 {
+            font-size: 44px;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 30px;
+            margin-bottom: 18px;
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 1.75;
+            max-width: 520px;
+        }
+
+        button {
+            margin-top: 32px;
+            padding: 16px 38px;
+            font-size: 18px;
+            border: none;
+            border-radius: 40px;
+            background: linear-gradient(135deg, #ff4d6d, #ff1e56);
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+        }
+
+        .foto-una {
+            width: 100%;
+            max-width: 360px;
+            border-radius: 25px;
+            box-shadow: 0 12px 25px rgba(0,0,0,0.35);
+            margin-top: 20px;
+        }
+
+        .pregunta {
+            font-size: 30px;
+            font-weight: bold;
+            margin-top: 30px;
+        }
+
+        .corazon {
+            font-size: 60px;
+            margin-top: 20px;
+            animation: latido 1s infinite;
+        }
+
+        @keyframes latido {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .apodos {
+            font-size: 20px;
+            line-height: 2;
+        }
+    </style>
+</head>
+<body>
+
+<audio id="musica" src="cancion.mp3"></audio>
+
+<!-- INICIO -->
+<div class="pantalla" id="inicio">
+    <h1>Hola amorcito mio ❤️</h1>
+    <p>
+        Hice esto para vos, porque hay cosas que no se dicen con palabras normales…
+        <br><br>
+        ESPERO QUE TE GUSTE MI PRINCESITA.
+    </p>
+    <button onclick="empezar()">Comenzar</button>
+</div>
+
+<!-- POR QUE VOS -->
+<div class="pantalla oculto" id="porque">
+    <h2>¿Por qué vos?</h2>
+    <p>
+        Porque con vos me siento bien de verdad.  
+        Porque cuando estamos juntos el tiempo pasa volando  
+        y cuando nos separamos siento que te extraño más de lo normal.
+        <br><br>
+        Porque me gusta estar con vos, hablar de cualquier cosa  
+        o de nada, y aun así sentirme acompañado.  
+        Porque con vos me siento tranquilo, cómodo, yo.
+        <br><br>
+        Porque con tus simples besos u abrazos me curas todo.
+        Porque capaz no es el plan que hacemos sino que con quien que sos vos.
+        <br><br>
+        Porque me hacés feliz sin darte cuenta,  
+        porque me hacés sentir querido, importante, amado.
+    </p>
+    <button onclick="siguiente('porque','foto1')">Seguir</button>
+</div>
+
+<!-- FOTOS UNA POR UNA -->
+<div class="pantalla oculto" id="foto1">
+    <h2>Nosotros juntitos 💕</h2>
+    <img src="img1.jpg" class="foto-una">
+    <button onclick="siguiente('foto1','foto2')">›</button>
+</div>
+
+<div class="pantalla oculto" id="foto2">
+    <h2>Nosotros juntitos 💕</h2>
+    <img src="img2.jpg" class="foto-una">
+    <button onclick="siguiente('foto2','foto3')">›</button>
+</div>
+
+<div class="pantalla oculto" id="foto3">
+    <h2>Nosotros juntitos 💕</h2>
+    <img src="img3.jpg" class="foto-una">
+    <button onclick="siguiente('foto3','foto4')">›</button>
+</div>
+
+<div class="pantalla oculto" id="foto4">
+    <h2>Nosotros juntitos 💕</h2>
+    <img src="img4.jpg" class="foto-una">
+    <button onclick="siguiente('foto4','foto5')">›</button>
+</div>
+
+<div class="pantalla oculto" id="foto5">
+    <h2>Nosotros juntitos 💕</h2>
+    <img src="img5.jpg" class="foto-una">
+    <button onclick="siguiente('foto5','apodos')">Seguir</button>
+</div>
+
+<!-- APODOS -->
+<div class="pantalla oculto" id="apodos">
+    <h2>Nuestros apodos 💗</h2>
+    <p class="apodos">
+        Gorda <br>
+        Gordita <br>
+        Amorcito <br>
+        Amor <br>
+        Amor de mi vida <br>
+        Princesita
+        <br><br>
+        Y el que más me gusta a mí…  
+        <strong>mi pekitas ❤️</strong>
+    </p>
+    <button onclick="siguiente('apodos','sentir')">...</button>
+</div>
+
+<!-- SENTIR -->
+<div class="pantalla oculto" id="sentir">
+    <h2>Y la verdad…</h2>
+    <p>
+       No quiero que esto sea algo que se termine.  
+        No quiero que seas solo un recuerdo lindo.
+        <br><br>
+        Quiero compartir más momentos con vos,  
+        más risas, más charlas, más abrazos.
+        <br><br>
+        Quiero estar cuando estés feliz  
+        y también cuando no tanto.
+        <br><br>
+        Quiero ser el hombre de tu vida y que el te acompañe todos los dias de tu vida.
+    </p>
+    <button onclick="siguiente('sentir','final')">...</button>
+</div>
+
+<!-- FINAL -->
+<div class="pantalla oculto" id="final">
+    <p class="pregunta">
+        ¿Puedo tener el honor de ser tu novio?
+    </p>
+    <div class="corazon">❤️</div>
+</div>
+
+<script>
+    function empezar() {
+        document.getElementById("musica").play();
+        siguiente("inicio", "porque");
+    }
+
+    function siguiente(actual, siguiente) {
+        document.getElementById(actual).classList.add("oculto");
+        document.getElementById(siguiente).classList.remove("oculto");
+    }
+</script>
+
+</body>
+</html>
